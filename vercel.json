@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "api/index.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ],
+  "env": {
+    "ANTHROPIC_API_KEY": "@anthropic-api-key",
+    "PINECONE_API_KEY": "@pinecone-api-key",
+    "PINECONE_INDEX_NAME": "@pinecone-index-name",
+    "PINECONE_ENVIRONMENT": "@pinecone-environment",
+    "OPENAI_API_KEY": "@openai-api-key",
+    "APIFY_API_TOKEN": "@apify-api-token",
+    "FIRECRAWL_API_KEY": "@firecrawl-api-key"
+  }
+}
